@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe Pendergast · Portfolio</title>
+<meta name="claude:search" content="A personal UX and marketing portfolio shown as a walnut shoe rack of 3D shoeboxes. Lids lift on hover; clicking slides a box out, and lifting the lid tilts it open onto crumpled tissue paper and the project inside. The resume is styled as a shoe store receipt, and a header toggle switches to a standard card layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e9,#151413);--ink:light-dark(#171615,#f2efea);--soft:light-dark(#6b665f,#a8a29a);--line:light-dark(#e2dbcf,#2c2a27);--card:light-dark(#fff,#1e1d1b);--wood:#6a4329;--woodHi:#8b5c38;--woodLo:#4a2d1a;
+ --tissue:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.016' numOctaves='5' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='4'%3E%3CfeDistantLight azimuth='230' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.ph{background:#fff1a8;color:#3a3200;padding:0 .3em;border-radius:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+html{scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{font-weight:600;text-decoration:none;font-size:18px;margin-right:auto}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a,nav button{text-decoration:none;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px;min-height:44px;color:var(--soft)}
+nav a:hover,nav button:hover{color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:38px;font-size:14px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Chloe Pendergast</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <button type="button" id="navMkt">Marketing</button>
+      <a href="#about">About</a>
+      <a href="#say-hi">Resume</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" data-mode="boxes" aria-pressed="true">Shoeboxes</button>
+      <button type="button" data-mode="plain" aria-pressed="false">Standard</button>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(42px,6vw,64px)}
+.hero .sub{font-size:24px;margin:16px 0 14px;font-weight:500;padding:0;color:var(--ink)}
+.hero .lede{color:var(--soft);max-width:32em;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:500;background:none;cursor:pointer;font-size:16px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.facts{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 24px;margin:0}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.plain .facts{display:block}.plain #heroSlot{display:none}
+.plain .boxLede{display:none}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:36px;padding-top:44px}}
+</style>
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <h1>Chloe Pendergast</h1>
+    <p class="sub">UX designer with a marketing brain.</p>
+    <p class="lede">I'm a UX designer who can't stop thinking about the marketing side: who's using this, why they'd pick it, and what brings them back. I spent three summers designing internal tools at Constellation Brands, built a campus marketplace for my RIT capstone, and wrote social strategy for a school along the way. <span class="boxLede">Each project sits in a box from my Converse collection.</span></p>
+    <div class="cta">
+      <a class="btn solid" href="#work">See the work</a>
+      <a class="btn" href="#say-hi">Resume and contact</a>
+    </div>
+  </div>
+  <div>
+    <div id="heroSlot"></div>
+    <dl class="facts" id="facts"></dl>
+  </div>
+</section>
+
+<style>
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 16px;padding:16px 16px 0;border-radius:8px;
+ background:repeating-linear-gradient(90deg,rgb(0 0 0/.06) 0 1px,transparent 1px 6px,rgb(255 255 255/.03) 6px 7px,transparent 7px 13px),linear-gradient(180deg,var(--woodHi),var(--wood) 30%,var(--woodLo));
+ box-shadow:inset 0 2px 0 rgb(255 255 255/.18),0 40px 60px -40px rgb(0 0 0/.7),0 2px 4px rgb(0 0 0/.2)}
+.slot{position:relative}
+.slot[hidden]{display:none}
+.slot.show{animation:slotIn .35s ease-out both}
+@keyframes slotIn{from{opacity:0;transform:translateY(10px)}}
+.slot.out{z-index:8}
+.cub{display:block;width:100%;position:relative;z-index:0;aspect-ratio:5/4;border:0;padding:0;cursor:pointer;perspective:900px;perspective-origin:50% 0%;border-radius:2px;
+ background:radial-gradient(120% 80% at 50% 40%,#2f2116,#1a120c);
+ box-shadow:inset 0 22px 26px -14px rgb(0 0 0/.75),inset 18px 0 22px -16px rgb(0 0 0/.7),inset -18px 0 22px -16px rgb(0 0 0/.7)}
+.cub::before{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#3b2717,#5c3b23);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.cub::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(255 230 190/.07),transparent 40%);pointer-events:none}
+.slot.out .cub{z-index:2}
+.slot.empty .cub{cursor:default}
+.edge{position:relative;z-index:1;height:44px;margin:0 -8px;display:flex;align-items:center;justify-content:center;padding:0 14px;
+ background:linear-gradient(180deg,#9a6740 0,#7a4e2f 18%,#5f3c23 100%);box-shadow:inset 0 1px 0 rgb(255 255 255/.3),0 8px 10px -8px rgb(0 0 0/.7)}
+.plate{max-width:100%;display:flex;align-items:baseline;gap:7px;background:linear-gradient(180deg,#faf6ef,#ebe4d8);color:#1f1c18;font-size:13.5px;padding:4px 11px;border-radius:2px;white-space:nowrap;overflow:hidden;box-shadow:0 1px 1px rgb(0 0 0/.35)}
+.plate i{font:italic 15px/1 "Instrument Serif",serif;color:#8a7f70;flex:none;padding-right:1px}
+.plate span{overflow:hidden;text-overflow:ellipsis}
+</style>
+
+<style>
+.b3{position:absolute;left:11%;right:11%;bottom:10%;aspect-ratio:16/8.6;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1);--d:72px}
+.bfront{position:absolute;inset:0;border-radius:2px 2px 3px 3px;container-type:inline-size;
+ background:linear-gradient(100deg,rgb(255 255 255/.12),transparent 35%),linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 30%,color-mix(in srgb,var(--c) 80%,#000));
+ box-shadow:inset 0 0 0 1px rgb(0 0 0/.08),inset 0 -3px 0 rgb(0 0 0/.14),inset 3px 0 0 rgb(255 255 255/.08)}
+.bname{position:absolute;left:5%;top:29%;width:40%;font:800 6.8cqw/.92 "Big Shoulders Display",sans-serif;color:var(--k);text-align:left;letter-spacing:.005em}
+.bcw{position:absolute;left:5%;bottom:8%;width:42%;font:italic 4.7cqw/1.05 "Instrument Serif",serif;color:var(--k);opacity:.85;text-align:left}
+.sticker{position:absolute;right:4%;top:29%;bottom:8%;width:46%;display:flex;flex-direction:column;gap:.9cqw;background:linear-gradient(180deg,#fdfcf8,#f1ede4);color:#1b1a18;border-radius:1px;padding:2.2cqw 2.6cqw;text-align:left;box-shadow:0 1px 2px rgb(0 0 0/.3)}
+.sticker span{display:flex;align-items:baseline;gap:1.4cqw;white-space:nowrap;overflow:hidden}
+.sticker i{font:400 2.4cqw/1 "Space Mono",monospace;color:#8a847b;width:8.2cqw;flex:none;font-style:normal}
+.sticker em{font:500 3.5cqw/1.2 "Inter Tight",sans-serif;font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.sticker span:nth-child(3) em{font-weight:700}
+.sticker .bar{margin-top:auto;flex:none;display:block;height:4.4cqw;background:repeating-linear-gradient(90deg,#1b1a18 0 1px,transparent 1px 3px,#1b1a18 3px 5px,transparent 5px 6px,#1b1a18 6px 7px,transparent 7px 10px)} 
+.lidg{position:absolute;left:-2.5%;right:-2.5%;top:-4%;height:27%;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.lfront{position:absolute;inset:0;transform:translateZ(4px);border-radius:2px;
+ background:linear-gradient(100deg,rgb(255 255 255/.14),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--lid) 85%,#fff),var(--lid) 45%,color-mix(in srgb,var(--lid) 85%,#000));
+ box-shadow:0 5px 6px -3px rgb(0 0 0/.45),inset 0 -1px 0 rgb(0 0 0/.18)}
+.ltop{position:absolute;left:0;right:0;top:0;height:var(--d);transform-origin:top;transform:translateZ(4px) rotateX(-90deg);
+ background:linear-gradient(0deg,color-mix(in srgb,var(--lid) 70%,#fff),color-mix(in srgb,var(--lid) 85%,#000));box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+.bopen{position:absolute;left:0;right:0;top:0;height:var(--d);transform-origin:top;transform:rotateX(-90deg);
+ background:linear-gradient(118deg,transparent 38%,rgb(0 0 0/.07) 40%,transparent 44%),linear-gradient(62deg,transparent 55%,rgb(0 0 0/.06) 57%,transparent 61%),linear-gradient(160deg,transparent 20%,rgb(255 255 255/.6) 24%,transparent 30%),var(--tissue) center/260px,#fbfaf7;box-shadow:inset 0 0 0 5px color-mix(in srgb,var(--c) 75%,#000),inset 0 16px 18px -6px rgb(0 0 0/.35)}
+.bopen{transform-style:preserve-3d}
+.bil{position:absolute;transform-origin:50% 100%;opacity:0;transition:opacity .45s .55s,transform .7s .5s cubic-bezier(.2,.8,.2,1);
+ background:linear-gradient(180deg,rgb(255 255 255/.5),transparent 40%),var(--tissue) center/150px,#fbfaf7;
+ box-shadow:inset 0 -34px 22px -18px rgb(0 0 0/.3),inset 5px 8px 10px -6px #fff}
+.bil::after{content:"";position:absolute;inset:8% 20% 30% 30%;border-radius:50%;background:radial-gradient(60% 40% at 40% 30%,rgb(255 255 255/.7),transparent 70%),linear-gradient(110deg,transparent 48%,rgb(0 0 0/.07) 52%,transparent 58%)}
+.opened .bil,.instant .bil{opacity:1}
+.shadow{position:absolute;left:2%;right:2%;bottom:-7px;height:14px;background:radial-gradient(50% 50%,rgb(0 0 0/.55),transparent);filter:blur(3px);transform:translateZ(-1px)}
+.cub:hover .lidg,.cub:focus-visible .lidg{transform:translateY(-8px)}
+.slot.out .b3{transform:translateZ(170px) translateY(2%)}
+.slot.out .lidg{transform:none}
+#heroSlot .rack{grid-template-columns:1fr}
+</style>
+
+<style>
+#work{padding:24px 0 80px}
+.workHead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.workHead h2{font-size:clamp(32px,4vw,44px)}
+.workHead p{margin:8px 0 0;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px}
+.plain #rack{display:none}.plain .cards{display:grid}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -22px rgb(0 0 0/.4)}
+.thumb{aspect-ratio:16/9;background:var(--c);color:var(--k);display:flex;align-items:end;padding:16px 18px;font-size:13px;width:100%}
+.card .body{padding:18px 20px 22px}
+.card .kick{font-size:13px;color:var(--soft);margin:0 0 6px}
+.card h3{font-size:22px}
+.card p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.card[hidden]{display:none}
+</style>
+<section id="work" class="wrap">
+  <div class="workHead">
+    <div>
+      <h2>Work</h2>
+      <p class="boxLede">Every box is a pair I own, matched to the project inside. Pull one out.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter projects">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="ux" aria-pressed="false">UX</button>
+      <button class="chip" data-f="marketing" aria-pressed="false">Marketing</button>
+      <button class="chip" data-f="made" aria-pressed="false">Design and builds</button>
+    </div>
+  </div>
+  <div class="rack" id="rack"></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.plainOnly{display:none}.plain .plainOnly{display:block}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:64px 24px;border-top:1px solid var(--line)}
+.split h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
+.split p{color:var(--soft);margin:0 0 12px}
+.rows{display:grid;margin:0}
+.rows div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--soft)}.rows dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:780px){.split{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="plainOnly">
+  <div class="wrap split">
+    <div id="sec-about"></div>
+    <div id="sec-currently"></div>
+  </div>
+  <div class="wrap split" id="sec-say-hi"></div>
+</section>
+</main>
+
+<style>
+.receipt{--z:9px;position:relative;width:min(100%,360px);margin:8px auto 0;padding:calc(var(--z) + 22px) 24px calc(var(--z) + 24px);background:linear-gradient(180deg,#fdfcf9,#f5f2ea);color:#22201d;font:13px/1.55 "Space Mono",monospace;
+ -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) 51% repeat-x;
+ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) 51% repeat-x;
+ filter:drop-shadow(0 10px 14px rgb(0 0 0/.18));animation:print 1.2s cubic-bezier(.3,.7,.2,1) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-18px)}to{clip-path:inset(0)}}
+.receipt .c{text-align:center;margin:0}
+.receipt .store{font:800 30px/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;margin-bottom:6px}
+.receipt hr{border:0;border-top:1.5px dashed #b9b2a6;margin:14px 0}
+.receipt h4{font-size:13px;margin:0 0 6px;font-weight:700}
+.ln{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.ln span:last-child{flex:none}
+.sub{margin:0 0 10px;padding-left:12px;color:#5f5a52;font-size:12px}
+.sub i{font-style:italic}
+.tot{display:flex;justify-content:space-between;gap:12px}
+.tot.big{font-weight:700;font-size:15px}
+.rbar{height:42px;margin:16px 12px 6px;background:repeating-linear-gradient(90deg,#22201d 0 2px,transparent 2px 4px,#22201d 4px 5px,transparent 5px 8px,#22201d 8px 11px,transparent 11px 12px,#22201d 12px 13px,transparent 13px 16px)}
+.resume{margin-top:20px}
+.rtog{display:flex;width:max-content;margin:0 auto 18px;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.rtog button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:38px;font-size:14px;cursor:pointer;color:var(--soft)}
+.rtog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.resume[data-view=receipt] .sheet,.resume[data-view=sheet] .receipt{display:none}
+.dl{text-align:center;font-size:15px;margin:18px 0 0}
+.sheet{background:#fff;color:#1b1a18;border-radius:4px;padding:36px 38px;box-shadow:0 1px 2px rgb(0 0 0/.08),0 20px 40px -24px rgb(0 0 0/.35);font-size:14.5px;line-height:1.5;animation:rise .4s both}
+.sheet .nm{font-size:30px}
+.sheet .hl{margin:4px 0 2px;font-weight:500}
+.sheet .ct{margin:0 0 14px;color:#6b665f;font-size:13.5px;overflow-wrap:anywhere}
+.sheet h4{font-size:12.5px;font-weight:600;color:#6b665f;margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid #e6e0d6}
+.sheet p{margin:0 0 6px}
+.job{margin-bottom:10px}
+.jh{display:flex;justify-content:space-between;gap:12px}
+.jh span{color:#6b665f;flex:none}
+.role{margin:0 0 4px;color:#4a4640}
+.sheet ul{margin:2px 0 0;padding-left:18px}
+</style>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Hand-built with HTML, CSS and JavaScript. Hosted on GitHub Pages.</span>
+  </div>
+</footer>
+
+<style>
+dialog{width:min(960px,94vw);max-height:92vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border:0;border-radius:18px;padding:32px;background:var(--card);color:var(--ink);box-shadow:0 40px 80px -30px rgb(0 0 0/.5)}
+dialog[open]{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+dialog::backdrop{background:rgb(15 14 13/.55);backdrop-filter:blur(3px)}
+.xbar{position:sticky;top:-14px;height:0;z-index:6;display:flex;justify-content:flex-end}
+.x{position:relative;top:-14px;right:-14px;flex:none;box-shadow:0 4px 12px -4px rgb(0 0 0/.3);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;z-index:3}
+.dlgIn{position:relative}
+.big{position:relative;height:clamp(330px,44vw,430px);perspective:1100px;perspective-origin:50% -40%}
+.lidBtn{position:absolute;left:50%;bottom:8px;translate:-50% 0;transition:opacity .25s}
+.opened .lidBtn{opacity:0;pointer-events:none}
+.instant .lidBtn{display:none}
+.dlgIn:not(.opened):not(.instant) .big{cursor:pointer}
+.skip{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:14px;color:var(--soft);opacity:0;pointer-events:none}
+.opened .skip{animation:hint 3.5s forwards}
+.instant .skip,.done .skip{display:none}
+@keyframes hint{12%,85%{opacity:1}100%{opacity:0}}
+.opened:not(.done){cursor:pointer}
+
+.scene{position:absolute;left:50%;top:8px;translate:-50% 0;width:min(560px,92%);aspect-ratio:16/8.6;perspective:1500px;perspective-origin:50% 35%;pointer-events:none}
+.cube{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:translateZ(0) rotateX(-7deg) rotateY(-90deg)}
+.opened .cube{animation:turn 1.7s cubic-bezier(.55,.05,.25,1) forwards,gone 0s 1.72s forwards}
+.instant .scene{display:none}
+@keyframes turn{45%{transform:translateZ(0) rotateX(-7deg) rotateY(0deg)}100%{transform:translateZ(calc(var(--H) * -.5)) rotateX(-90deg) rotateY(0deg)}}
+@keyframes gone{to{visibility:hidden}}
+.cf{position:absolute;backface-visibility:hidden;overflow:hidden;
+ background:linear-gradient(100deg,rgb(255 255 255/.1),transparent 40%),linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 35%,color-mix(in srgb,var(--c) 80%,#000))}
+.cf .band{position:absolute;left:0;right:0;top:0;height:26%;background:linear-gradient(180deg,color-mix(in srgb,var(--lid) 85%,#fff),var(--lid) 50%,color-mix(in srgb,var(--lid) 85%,#000));box-shadow:0 4px 6px -2px rgb(0 0 0/.4);z-index:2}
+.cf.e1,.cf.e2{width:var(--W);height:var(--H);left:calc(var(--W) * -.5);top:calc(var(--H) * -.5)}
+.cf.e1{transform:rotateY(90deg) translateZ(calc(var(--L) * .5))}
+.cf.e2{transform:rotateY(-90deg) translateZ(calc(var(--L) * .5))}
+.cf.s1,.cf.s2{width:var(--L);height:var(--H);left:calc(var(--L) * -.5);top:calc(var(--H) * -.5)}
+.cf.s1{transform:translateZ(calc(var(--W) * .5))}
+.cf.s2{transform:rotateY(180deg) translateZ(calc(var(--W) * .5))}
+.cf.tp,.cf.bt{width:var(--L);height:var(--W);left:calc(var(--L) * -.5);top:calc(var(--W) * -.5)}
+.cf.tp{transform:rotateX(90deg) translateZ(calc(var(--H) * .5))}
+.cf.bt{transform:rotateX(-90deg) translateZ(calc(var(--H) * .5));background:color-mix(in srgb,var(--c) 70%,#000)}
+.lidtop{background:linear-gradient(115deg,rgb(255 255 255/.14),transparent 45%),linear-gradient(180deg,color-mix(in srgb,var(--lid) 90%,#fff),var(--lid) 40%,color-mix(in srgb,var(--lid) 88%,#000));box-shadow:inset 0 0 0 2px rgb(0 0 0/.08),inset 0 0 0 5px rgb(255 255 255/.06)}
+.cf .bfront{border-radius:0}
+.sideName{position:absolute;left:0;right:0;top:44%;text-align:center;font:italic clamp(18px,3.4vw,28px)/1 "Instrument Serif",serif;color:var(--k);opacity:.85}
+.tdlid{position:absolute;inset:0;border-radius:4px;z-index:5}
+.opened .tdlid{animation:lidoff .9s 1.75s cubic-bezier(.35,.6,.2,1) forwards;box-shadow:0 0 0 rgb(0 0 0/0)}
+.instant .tdlid{display:none}
+@keyframes lidoff{35%{transform:translateY(-14px) scale(1.04);box-shadow:0 30px 40px -20px rgb(0 0 0/.5)}100%{transform:translate(38%,-55%) rotate(9deg) scale(1.1);opacity:0;box-shadow:0 40px 50px -20px rgb(0 0 0/.4)}}
+.td{position:absolute;left:50%;top:8px;translate:-50% 0;width:min(560px,92%);aspect-ratio:16/8.6;opacity:0;transition:opacity 0s 1.7s;pointer-events:none}
+.opened .td,.instant .td{opacity:1}
+.instant .td{transition:none}
+.rim{position:absolute;inset:0;border-radius:4px;padding:3.2%;perspective:1300px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 20%,color-mix(in srgb,var(--c) 82%,#000));
+ box-shadow:0 22px 34px -22px rgb(0 0 0/.55),inset 0 0 0 1px rgb(0 0 0/.1)}
+.floor{position:relative;height:100%;border-radius:2px;overflow:hidden;isolation:isolate;display:grid;place-items:center;
+ background:linear-gradient(180deg,#e9e2d5,#f3eee5);
+ box-shadow:inset 0 14px 18px -10px rgb(0 0 0/.45),inset 0 -6px 10px -8px rgb(0 0 0/.25),inset 12px 0 14px -12px rgb(0 0 0/.35),inset -12px 0 14px -12px rgb(0 0 0/.35)}
+.pairimg{position:absolute;left:8%;top:7%;width:84%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.slotph{width:64%;height:70%;border:1.5px dashed #b8afa1;border-radius:6px;display:grid;place-items:center;text-align:center;padding:12px;font-size:14px;color:#857c70}
+.flap{position:absolute;top:1.5%;bottom:1.5%;width:57%;backface-visibility:visible;transition:transform 1.1s cubic-bezier(.45,.05,.2,1);
+ background:var(--folds),var(--tissue) center/230px,#fbfaf7}
+.flap.l{left:1.5%;transform-origin:0 50%;transition-delay:2.85s;clip-path:polygon(0 0,100% 0,97% 10%,100% 22%,96% 37%,99% 52%,95% 68%,99% 82%,96% 92%,98% 100%,0 100%);
+ --folds:linear-gradient(90deg,transparent 60%,rgb(0 0 0/.14) 70%,transparent 70.6%),linear-gradient(72deg,transparent 20%,rgb(0 0 0/.05) 22%,rgb(255 255 255/.6) 23.5%,transparent 27%),linear-gradient(128deg,transparent 46%,rgb(0 0 0/.045) 48%,rgb(255 255 255/.55) 49.5%,transparent 53%),radial-gradient(60% 45% at 30% 70%,rgb(0 0 0/.07),transparent 70%),radial-gradient(50% 40% at 62% 22%,rgb(255 255 255/.5),transparent 70%)}
+.flap.r{right:1.5%;transform-origin:100% 50%;transition-delay:2.55s;clip-path:polygon(0 0,100% 0,100% 100%,3% 100%,0 89%,4% 76%,1% 61%,5% 45%,1% 31%,4% 16%,1% 7%);
+ --folds:linear-gradient(90deg,rgb(0 0 0/.07),transparent 5%),linear-gradient(98deg,transparent 40%,rgb(0 0 0/.05) 42%,rgb(255 255 255/.55) 43.5%,transparent 47%),linear-gradient(40deg,transparent 64%,rgb(0 0 0/.045) 66%,rgb(255 255 255/.5) 67.5%,transparent 71%),radial-gradient(55% 45% at 65% 62%,rgb(0 0 0/.07),transparent 70%),radial-gradient(45% 40% at 28% 30%,rgb(255 255 255/.55),transparent 70%)}
+.opened .flap.l,.instant .flap.l{transform:rotateY(-28deg) scaleX(.2)}
+.opened .flap.r,.instant .flap.r{transform:rotateY(28deg) scaleX(.2)}
+.instant .flap{transition:none}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;transition:opacity .4s 3.7s}
+.opened .cap,.instant .cap{opacity:1}
+.instant .cap{transition:none}
+.cap b{display:block;font:italic 26px/1.1 "Instrument Serif",serif;font-weight:400}
+.cap span{font-size:15px;color:var(--soft)}
+.inside{display:none;grid-template-columns:minmax(0,1fr);max-width:720px;margin:0 auto;padding-top:20px}
+.opened .inside{display:grid;animation:rise .5s 3.8s both}
+.instant .inside{display:grid}
+.flat .big{display:none}
+.flat .inside{padding-top:0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.shoe{aspect-ratio:4/3;background:var(--tissue) center/300px,#f6f3ee;border-radius:12px;display:grid;place-items:center;text-align:center;padding:16px;font-size:14px;color:#6b665f;box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+.pairName{font:italic 24px/1.1 "Instrument Serif",serif;margin:14px 0 4px}
+.pairNote{margin:0;font-size:15px;color:var(--soft)}
+.inside .kick{font-size:14px;color:var(--soft);margin:0 0 8px}
+.inside h2{font-size:clamp(30px,4vw,40px)}
+.inside h3{font-size:16px;margin:24px 0 8px}
+.inside ul{margin:0;padding-left:20px}.inside li{margin:5px 0}
+.mkt{margin-top:24px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.mkt b{display:block;font-size:14px;margin-bottom:4px}
+.fine{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:720px){.inside{grid-template-columns:1fr;gap:24px}dialog{padding:22px}.big .b3{bottom:80px}}
+</style>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script>
+{
+const DRAFTS = false; // set to true to show unfinished spots highlighted in yellow
+const P = s => DRAFTS ? `<span class="ph">${s}</span>` : "";
+const EM = `<a href="mailto:chloemaysonp@gmail.com">chloemaysonp@gmail.com</a>`, LI = `<a href="https://www.linkedin.com/in/chloe-mayson-pendergast/">linkedin.com/in/chloe-mayson-pendergast</a>`;
+const B = [
+ {id:"about",cat:"me",name:"About me",teaser:"The person behind the rack",pair:"Black heart hi-tops",cw:"CDG Play Black",c:"#1f1e1d",lid:"#2f2d2b",k:"#f2efea",style:"UX designer",color:"Marketing-minded",size:"Fits most teams",
+  note:"My everyday pair. The ones I get stopped about.",kick:"About",title:"Hi, I'm "+"Chloe Pendergast",
+  sum:"I grew up in North Jersey and went to RIT's School of Individualized Study, which let me build my own mix of UX design and marketing instead of picking one. Right now I'm looking for my next full-time role, and in the meantime I close up a wine and spirits shop at night. Off the clock I'm reading, watching TV, or adding another pair of Converse to the rack.",
+  rows:[["Education","BS, Rochester Institute of Technology, School of Individualized Study"],["Experience","Three summers on the Salesforce team at Constellation Brands"],["Now","Closing supervisor and sales associate at Super Cellars"],["Certified","HubSpot Academy, Hootsuite"],["Based in","Ridgewood, NJ"]]},
+ {id:"campus-cart",cat:"ux",name:"Campus Cart",teaser:"Textbooks that stay on campus",one:"An all-year marketplace just for RIT students and faculty.",pair:"Orange Chuck 70s",cw:"Neon Orange",c:"#ef6a24",lid:"#d75a1b",k:"#fff",style:"UX, capstone",color:"Figma, prototype",size:"RIT only",
+  note:"A gift from my mom when I got into RIT. Fitting for the project I finished with.",kick:"UX case study · Senior capstone",title:"Campus Cart",
+  sum:"A buy-and-sell marketplace just for RIT students and faculty: textbooks, art supplies, lab tools, all the stuff people stop needing. RIT's Goodbye Good Buy happens once a semester. Campus Cart runs all year, and nobody has to meet a stranger off campus.",
+  did:["Built a working prototype of the marketplace "+P("which flows and screens"),"Designed leaderboards for top sellers and buyers",P("Research, testing, and what changed after feedback")],
+  mkt:"The leaderboards are an engagement play: one more reason to list something and come back next week."},
+ {id:"constellation",cat:"ux",name:"Constellation Brands",teaser:"Tools for reps in the aisles",one:"Internal tools for sales reps, across three summers.",pair:"Burgundy and gold hi-tops",cw:"Valentine's Day Maroon & Gold",c:"#6c1f2b",lid:"#5a1823",k:"#f0d68a",style:"UX, internal tools",color:"Figma, Jira",size:"3 summers",
+  note:"I bought them for how the gold pops against the canvas. Wine-colored shoes for a wine company.",kick:"UX · Internship, Salesforce team",title:"Internal tools for a sales team",
+  sum:"Three summers on the same team, designing internal tools for the sales reps who visit stores. I worked self-directed: check the Jira board, pick up the next thing, design it in Figma. My designs served as the guide for what got built.",
+  did:["Wireframed a store survey tool for reps: what's on the shelf, endcap or aisle, knee, eye or arm level, and whether there's room for more product","Redesigned the damaged-product page so reports (broken bottles, missing cans, punctures) can be uploaded and sorted by date, store and beverage","Updated an internal page with product-specific icons","Created a marketing website for Constellation’s products and led the technical work, placing 3rd overall in the company-wide hackathon"],
+  mkt:"Designing for reps meant thinking about shelf placement and visibility the way a brand marketer does.",fine:"Visuals are recreations. The originals are internal."},
+ {id:"nimbus",cat:"ux",name:"Nimbus",teaser:"Choose where sound comes from",one:"A hearing device that lets you choose where sound comes from.",pair:"Light blue satin platforms",cw:"Satin Blue",c:"#a9c5e8",lid:"#94b2da",k:"#1d2b45",style:"UX, concept",color:"Accessibility",size:"Group project",
+  note:"Soft satin on a stomping sneaker. Delicate and tough at once.",kick:"UX · Group project",title:"Nimbus",
+  sum:"A directional hearing augmentor that lets you choose which direction sound comes from and filter out the rest. Made for loud workplaces, concerts, and people with hearing impairments.",
+  did:[P("Your role on the team"),P("What you designed: controls, app screens, flows")],
+  mkt:"Three very different audiences for one product. The pitch changes for each."},
+ {id:"shutr",cat:"ux",name:"SHUTR",teaser:"Photos, minus the like counts",one:"Photo sharing without the numbers.",pair:"Keith Haring hi-tops",cw:"Keith Haring",c:"#ebe5d8",lid:"#ddd5c4",k:"#151515",style:"UX, app concept",color:"Social, photos",size:"Zero likes",
+  note:"My second favorite pair. I save them for clean days.",kick:"UX · App concept",title:"SHUTR",
+  sum:"A photo-sharing app concept for posting pictures without worrying about the numbers. No like counts, no follower math. Just the photos.",
+  did:[P("Screens, flows, any testing")],
+  mkt:"Most apps chase engagement numbers. This one is positioned against them, and that's the hook."},
+ {id:"game-jam",cat:"ux",name:"Game jam, Japan",teaser:"Game menus, made in Japan",one:"Menus and HUD for a game made during study abroad.",pair:"Navy sailor-collar hi-tops",cw:"Navy Blue Sailor",c:"#24305a",lid:"#1b2549",k:"#f2efea",style:"UX, game UI",color:"Menus, HUD",size:"One jam",
+  note:"Bought in Japan, during this exact game jam.",kick:"UX · Game jam abroad",title:"Game jam, Japan",
+  sum:"A game jam during my study abroad in Japan, for my undergraduate seminar in interactive games and media. I was the team's UX designer.",
+  did:["Designed the start screen","Designed the pause/play menu","Designed how your remaining lives are shown"],fine:"Screens are redrawn from memory."},
+ {id:"harley-school",cat:"marketing",name:"The Harley School",teaser:"Growing a school's following",one:"Social strategy to keep followers and win new ones.",pair:"Sage paisley hi-tops",cw:"Paisley Pattern Sage Green",c:"#a7bd9f",lid:"#94ab8c",k:"#1f2d1c",style:"Marketing, social",color:"Strategy",size:"Consulting",
+  note:"Bought to spruce up my collection. This project spruced up a school's social media.",kick:"Marketing · Social media strategy",title:"The Harley School",
+  sum:"Social media consulting for The Harley School: how to improve their accounts, keep the followers they had, and pull in new ones.",
+  did:["Wrote recommendations for retention and growth","Ran competitor analysis and market research to identify trends and improve campaign effectiveness"]},
+ {id:"rit-blog",cat:"marketing",name:"RIT online programs",teaser:"The pitch for learning online",one:"A blog post making the case for RIT's online business programs.",pair:"Olive Clubhouse hi-tops",cw:"Converse Clubhouse Green",c:"#56653a",lid:"#47542e",k:"#eef0d8",style:"Marketing, content",color:"Blog writing",size:"One post",
+  note:"A club badge on the side, for a post about getting people to join.",kick:"Marketing · Content",title:"Why join RIT online",
+  sum:"A blog post for RIT making the case for its online DIY business programs.",
+  did:["Co-wrote the post "+P("link it here"),P("Audience, angle, any results")]},
+ {id:"logos",cat:"made",name:"Logo redesigns",teaser:"Familiar logos, fresh takes",one:"Ongoing redesigns to keep my graphic design sharp.",pair:"Miffy Jack Purcells",cw:"Miffy Pop Jack Purcell",c:"#f2efe8",lid:"#e3ddd1",k:"#2350a5",style:"Graphic design",color:"Illustrator",size:"Ongoing",
+  note:"A new take on a classic look, which is what a redesign is.",kick:"Graphic design",title:"Logo redesigns",
+  sum:"Logo redesigns from the past few months, done to keep my graphic design skills sharp.",
+  did:[P("Before/after pairs go here")]},
+ {id:"builds",cat:"made",name:"Things I've built",teaser:"A dog photo finder and more",one:"Small front-end builds from school and practice.",pair:"Cherry blossom hi-tops",cw:"Pink Cherry Blossoms",c:"#f1d5db",lid:"#e5c1ca",k:"#5a2a36",style:"Front-end",color:"HTML, CSS, JS",size:"Small builds",
+  note:"Bought because they were pretty. Sometimes that's reason enough.",kick:"Front-end builds",title:"Things I've built",
+  sum:"Smaller builds from school and practice.",
+  did:["A dog breed photo site using a public dog API, where you pick how many photos load","A site about the history of my hometown","A WordPress rebuild of a restaurant chain's site, as practice","This site, by hand"],fine:"The originals lived on my old RIT domain."},
+ {id:"currently",cat:"me",name:"Currently",teaser:"Books, shows, and what I cook",one:"What I'm reading, watching and making.",pair:"Cup Noodle hi-tops",cw:"Nissin Cup Noodle",c:"#f2ece0",lid:"#e4dac8",k:"#c8202b",style:"Off the clock",color:"Books, TV, food",size:"Always changing",
+  note:"A spur-of-the-moment buy as a ramen-eating college kid. Still funny.",kick:"Off the clock",title:"Currently",
+  rows:[["Reading",P("book")],["Watching",P("show")],["Making",P("something you cooked lately")],["Collecting","Converse"]]},
+ {id:"say-hi",cat:"me",name:"Say hi",teaser:"My resume, rung up as a receipt",one:"Email, LinkedIn and resume.",pair:"Coral skeleton hi-tops",cw:"Pink Día de los Muertos",c:"#e6665e",lid:"#d1554e",k:"#fff",style:"Contact",color:"Email, LinkedIn",size:"Resume inside",
+  note:"The pair that reminds me to keep going.",kick:"Resume and contact",title:"Say hi",
+  sum:"Looking for full-time roles in UX and marketing.",
+  rows:[["Email",EM],["LinkedIn",LI]]}
+];
+const RES = {
+  summary:"Creative UX and digital marketing professional with three summers of internship experience developing user-centered solutions for corporate and educational clients. Skilled in UX/UI design, wireframing and prototyping, front-end development, social media marketing, and cross-functional collaboration to deliver impactful digital experiences.",
+  ux:[{org:"Constellation Brands",place:"Rochester, NY",role:"Front End Developer/Information Architect – Intern",when:"Summers 2022, 2023, 2024",short:"2022-24",
+       bul:["Designed an internal survey tool for sales reps to record which Constellation products each client store carries, optimizing sales processes and increasing revenue.","Built an internal catalogue where sales reps and clients upload images and descriptions of broken or defective products.","Created a marketing website for Constellation’s products and led the technical work, placing 3rd overall in the company-wide hackathon.","Developed prototypes and enhanced web application interfaces, improving usability, user engagement, and satisfaction."]}],
+  more:[{org:"Super Cellars",place:"Ridgewood, NJ",role:"Closing Supervisor & Sales Associate",when:"Aug 2025 - Present",short:"Now",
+         bul:["Promoted to closing supervisor: direct coworkers on closing tasks, keep the store stocked, and lock up the business at night.","Resolve customer complaints and inquiries, such as broken, underfilled, or off-tasting bottles, working each issue through to a fix the customer is happy with.","Recommend wine and spirits to customers and build seasonal and holiday displays."]},
+        {org:"The Harley School & Rochester Institute of Technology",short_org:"Harley School & RIT",place:"Rochester, NY",role:"Social Media Marketing Strategist – Consultant",when:"Jan 2025 - May 2025",short:"2025",
+         bul:["Managed strategic marketing for dual projects, boosting digital presence and engagement.","Ran competitor analysis and market research to identify trends and improve campaign effectiveness."]},
+        {org:"Van Dyk’s",place:"Ridgewood, NJ",role:"Customer Service Professional",when:"Apr 2019 - Apr 2020",short:"2019-20",
+         bul:["Managed customer transactions and service; developed efficient employee scheduling processes."]}],
+  edu:{deg:"Bachelor of Science",when:"Aug 2021 - May 2025",short:"2025",school:"Rochester Institute of Technology",place:"Rochester, NY",
+       bul:["School of Individualized Study: courses focus on UX/UI design and user experience design, utilizing skills such as JavaScript and CSS, alongside copywriting, design and video campaign design, and digital marketing and advertising.","Completed UX projects involving wireframing, prototyping, and testing with real users."]},
+  certs:[["Social Media Marketing","Apr 2025 - Present","Hootsuite Platform","2025"],["Digital Advertising Course","Dec 2024 - Present","Hubspot Academy","2024"]],
+  skills:"Figma, UX/UI Design, Wireframing, Prototyping, User Testing, User Experience, Information Architecture, Responsive Design, Web Design, JavaScript, CSS, Adobe Suite, Process Optimization, Project Management, Market Research, Digital Marketing, Social Media Marketing, Content Marketing, Customer Service."
+};
+const rcpt = () => `<div class="receipt" aria-label="Resume as a receipt">
+  <p class="c store">CHLOE PENDERGAST</p>
+  <p class="c">UX + Marketing Dept.<br>Ridgewood, NJ<br>chloemaysonp@gmail.com</p>
+  <hr><h4>UX &amp; design experience</h4>
+  ${RES.ux.map(j=>`<div class="ln"><span>${j.org}</span><span>${j.short}</span></div><p class="sub">${j.role}. Hackathon: 3rd overall.</p>`).join("")}
+  <h4 style="margin-top:14px">Additional experience</h4>
+  ${RES.more.map(j=>`<div class="ln"><span>${j.short_org||j.org}</span><span>${j.short}</span></div><p class="sub">${j.role}</p>`).join("")}
+  <hr><h4>Education</h4><div class="ln"><span>B.S., RIT</span><span>${RES.edu.short}</span></div><p class="sub">School of Individualized Study</p>
+  <h4>Certifications</h4>
+  ${RES.certs.map(([n,d,i,sh])=>`<div class="ln"><span>${n}</span><span>${sh}</span></div><p class="sub"><i>${i}</i></p>`).join("")}
+  <h4>Skills</h4><p class="sub" style="padding:0">Figma · wireframing · prototyping · user testing · information architecture · JavaScript · CSS · Adobe Suite · market research · social media marketing</p>
+  <hr>
+  <div class="tot"><span>Subtotal</span><span>3 summers of UX</span></div>
+  <div class="tot"><span>Marketing</span><span>included</span></div>
+  <div class="tot big"><span>Total</span><span>1 hybrid designer</span></div>
+  <hr><div class="rbar"></div>
+  <p class="c">Thanks for stopping by.<br>Interviews accepted anytime.</p>
+</div>`;
+const job = j => `<div class="job"><div class="jh"><b>${j.role}</b><span>${j.when}</span></div><p class="role">${j.org} · ${j.place}</p>${j.bul.length?`<ul>${j.bul.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+const sheet = () => `<div class="sheet" aria-label="Resume">
+  <h3 class="nm">${"Chloe Pendergast"}</h3>
+  <p class="hl">UX Designer</p>
+  <p class="ct">Ridgewood, NJ · ${EM} · ${LI}</p>
+  <h4>Professional summary</h4><p>${RES.summary}</p>
+  <h4>UX &amp; design experience</h4>${RES.ux.map(job).join("")}
+  <h4>Additional experience</h4>${RES.more.map(job).join("")}
+  <h4>Education</h4><div class="job"><div class="jh"><b>${RES.edu.deg}</b><span>${RES.edu.when}</span></div><p class="role">${RES.edu.school} · ${RES.edu.place}</p><ul>${RES.edu.bul.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+  <h4>Certifications</h4>${RES.certs.map(([n,d,i,sh])=>`<div class="jh"><b>${n}</b><span>${d}</span></div><p class="role"><i>${i}</i></p>`).join("")}
+  <h4>Skills</h4><p>${RES.skills}</p>
+</div>`;
+const resume = view => `<div class="resume" data-view="${view}">
+  <div class="rtog" role="group" aria-label="Resume style"><button type="button" data-rv="receipt" aria-pressed="${view==="receipt"}">Receipt</button><button type="button" data-rv="sheet" aria-pressed="${view==="sheet"}">Standard</button></div>
+  ${rcpt()}${sheet()}
+  <p class="dl"><a href="resume.pdf">Download the PDF</a></p>
+</div>`;
+const by = Object.fromEntries(B.map(b=>[b.id,b]));
+const PAGE = ["about","currently","say-hi"];
+const BIL = [[-3,5,40,46,-7,6,"62% 38% 0 0/88% 70% 0 0"],[20,10,44,58,4,-8,"40% 60% 0 0/70% 92% 0 0"],[48,3,36,42,-3,10,"55% 45% 0 0/95% 60% 0 0"],[64,12,42,62,7,-5,"35% 65% 0 0/62% 96% 0 0"],[6,30,34,52,-5,-9,"70% 30% 0 0/90% 75% 0 0"],[36,26,40,68,2,7,"48% 52% 0 0/85% 88% 0 0"],[70,34,32,50,-8,4,"58% 42% 0 0/75% 90% 0 0"],[22,55,46,48,5,-4,"44% 56% 0 0/80% 70% 0 0"],[56,60,40,44,-4,9,"60% 40% 0 0/92% 66% 0 0"]];
+const billows = () => BIL.map(([x,y,w,h,rz,ry,r])=>`<i class="bil" style="left:${x}%;top:calc(${y}% - ${h}px);width:${w}%;height:${h*1.45}px;border-radius:${r};transform:rotateX(90deg) rotateZ(${rz}deg) rotateY(${ry}deg) translateY(31%)"></i>`).join("");
+const vars = b => `--c:${b.c};--lid:${b.lid};--k:${b.k}`;
+const b3 = (b,big) => `<span class="b3" style="${vars(b)}"><span class="shadow"></span><span class="bopen">${big?billows():""}</span><span class="bfront"><span class="bname">${b.name}</span><span class="bcw">${b.cw}</span><span class="sticker"><span><i>Style</i><em>${b.style}</em></span><span><i>Color</i><em>${b.color}</em></span><span><i>Size</i><em>${b.size}</em></span><span class="bar"></span></span></span><span class="lidg"><span class="ltop"></span><span class="lfront"></span></span></span>`;
+const slot = b => `<div class="slot" data-cat="${b.cat}"><button class="cub" type="button" data-id="${b.id}" aria-label="Open ${b.name}: ${b.teaser}">${b3(b)}</button><div class="edge"><span class="plate"><i>inside</i><span>${b.teaser}</span></span></div></div>`;
+const rows = r => r.filter(([k,v])=>String(v).trim()).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+const shelf = B.filter(b=>b.id!=="about");
+const work = B.filter(b=>!PAGE.includes(b.id));
+
+document.getElementById("heroSlot").innerHTML = `<div class="rack">${slot(by.about)}</div>`;
+document.getElementById("facts").innerHTML = rows(by.about.rows);
+const rackEl = document.getElementById("rack");
+rackEl.innerHTML = shelf.map(slot).join("");
+const FILL = `<div class="slot empty filler" aria-hidden="true"><div class="cub"></div><div class="edge"><span class="plate"><i>inside</i><span>Room for the next pair</span></span></div></div>`;
+const fill = () => {
+  rackEl.querySelectorAll(".filler").forEach(f=>f.remove());
+  const vis = rackEl.querySelectorAll(".slot:not([hidden])").length;
+  const cols = getComputedStyle(rackEl).gridTemplateColumns.split(" ").length;
+  const n = (cols - vis % cols) % cols;
+  rackEl.insertAdjacentHTML("beforeend",Array.from({length:n},(_,i)=>i?FILL.replace(/<span class="plate">.*<\/span><\/span>/,""):FILL).join(""));
+};
+const rackRO = new ResizeObserver(fill); rackRO.observe(rackEl);
+document.getElementById("cards").innerHTML = work.map(b=>`<button class="card" type="button" data-id="${b.id}" data-cat="${b.cat}" style="${vars(b)}"><span class="thumb">${P("screenshot")}</span><span class="body"><p class="kick">${b.kick}</p><h3>${b.name}</h3><p>${b.one}</p></span></button>`).join("");
+const sec = id => { const b=by[id]; document.getElementById("sec-"+id).innerHTML = `<h2>${b.title}</h2>${b.sum?`<p>${b.sum}</p>`:""}<dl class="rows">${rows(b.rows)}</dl>`; };
+sec("about"); sec("currently");
+document.getElementById("sec-say-hi").innerHTML = `<div><h2>Resume and contact</h2><p>${by["say-hi"].sum}</p><dl class="rows">${rows(by["say-hi"].rows)}</dl></div><div>${resume("sheet")}</div>`;
+
+const root = document.body;
+const segBtns = [...document.querySelectorAll(".seg button")];
+const setMode = m => {
+  root.classList.toggle("plain",m==="plain");
+  segBtns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));
+  try{localStorage.setItem("layout",m)}catch(e){}
+};
+segBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+let saved="boxes"; try{saved=localStorage.getItem("layout")||"boxes"}catch(e){}
+setMode(saved);
+const plain = () => root.classList.contains("plain");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+const chips = [...document.querySelectorAll(".chip")];
+const setFilter = f => {
+  chips.forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
+  document.querySelectorAll("#rack .slot:not(.filler)").forEach(s=>{
+    const on = f==="all" || s.dataset.cat===f;
+    s.hidden = !on; s.classList.remove("show");
+    if(on){ void s.offsetWidth; s.classList.add("show"); }
+  });
+  document.querySelectorAll(".card").forEach(s=>s.hidden=f!=="all"&&s.dataset.cat!==f);
+  fill();
+};
+chips.forEach(c=>c.addEventListener("click",()=>setFilter(c.dataset.f)));
+document.getElementById("navMkt").addEventListener("click",()=>{setFilter("marketing");document.getElementById("work").scrollIntoView({behavior:"smooth"})});
+
+const dlg = document.getElementById("dlg");
+let fromClick = false;
+const inside = b => `<div class="inside">
+        <div>
+      <p class="kick">${b.kick}</p>
+      <h2 id="dlgTitle" tabindex="-1">${b.title}</h2>
+      ${b.sum?`<p>${b.sum}</p>`:""}
+      ${(b.did||[]).filter(d=>d.trim()).length?`<h3>What I did</h3><ul>${b.did.filter(d=>d.trim()).map(d=>`<li>${d}</li>`).join("")}</ul>`:""}
+      ${b.rows?`<dl class="rows" style="margin-top:16px">${rows(b.rows)}</dl>`:""}
+      ${b.id==="say-hi"?resume("receipt"):""}
+      ${b.mkt?`<div class="mkt"><b>The marketing side</b>${b.mkt}</div>`:""}
+      ${b.fine?`<p class="fine">${b.fine}</p>`:""}
+      ${b.cat==="ux"?`<p style="margin-top:26px"><span class="btn">Full case study coming soon</span></p>`:""}
+    </div></div>`;
+const openBox = (id, reveal) => {
+  const b = by[id], flat = plain();
+  dlg.innerHTML = `<div class="dlgIn ${reveal||flat?"instant":""} ${flat?"flat":""}" style="${vars(b)}">
+    <div class="xbar"><button class="x" type="button" aria-label="Close">&times;</button></div>
+    <div class="big"><div class="scene" aria-hidden="true"><div class="cube"><div class="cf e1"><span class="bfront"><span class="bname">${b.name}</span><span class="bcw">${b.cw}</span><span class="sticker"><span><i>Style</i><em>${b.style}</em></span><span><i>Color</i><em>${b.color}</em></span><span><i>Size</i><em>${b.size}</em></span><span class="bar"></span></span></span><i class="band"></i></div><div class="cf e2"><i class="band"></i></div><div class="cf s1"><i class="band"></i><span class="sideName">${b.cw}</span></div><div class="cf s2"><i class="band"></i></div><div class="cf tp lidtop"></div><div class="cf bt"></div></div></div><div class="td" aria-hidden="true"><div class="rim"><i class="tdlid lidtop"></i><div class="floor"><img class="pairimg" src="img/${b.id}.webp" alt="${b.cw} Converse"></div><i class="flap l"></i><i class="flap r"></i></div></div><p class="cap"><b>${b.cw}</b><span>${b.note}</span></p><button class="btn solid lidBtn" type="button">Lift the lid</button><p class="skip">Click anywhere to skip</p></div>
+    ${inside(b)}</div>`;
+  const w = dlg.firstElementChild, lid = dlg.querySelector(".lidBtn");
+  dlg.querySelector(".x").addEventListener("click",()=>dlg.close());
+  let doneT;
+  const finish = () => { clearTimeout(doneT); w.classList.add("done"); document.getElementById("dlgTitle").focus({preventScroll:true}); };
+  lid.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(calm.matches){ w.classList.add("instant"); finish(); return; }
+    w.classList.add("opened");
+    doneT = setTimeout(finish,3900);
+  });
+  dlg.querySelector(".big").addEventListener("click",e=>{
+    if(w.classList.contains("opened") || w.classList.contains("instant") || e.target.closest(".lidBtn")) return;
+    e.stopPropagation(); lid.click();
+  });
+  w.addEventListener("click",e=>{
+    if(!w.classList.contains("opened") || w.classList.contains("done") || e.target.closest(".x")) return;
+    w.classList.remove("opened"); w.classList.add("instant"); finish();
+  });
+  if(!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  const sc = dlg.querySelector(".scene");
+  if(sc){ const L = sc.clientWidth; sc.style.setProperty("--L",L+"px"); sc.style.setProperty("--W",L*8.6/16+"px"); sc.style.setProperty("--H",L*.36+"px"); }
+  (reveal||flat?document.getElementById("dlgTitle"):lid).focus({preventScroll:true});
+};
+dlg.addEventListener("close",()=>{
+  document.querySelectorAll(".slot.out").forEach(s=>s.classList.remove("out"));
+  if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+});
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close() });
+
+const route = () => {
+  const id = location.hash.slice(1);
+  if(by[id]){
+    if(plain() && PAGE.includes(id)){ if(dlg.open) dlg.close(); document.getElementById("sec-"+id).scrollIntoView({behavior:"smooth"}); }
+    else openBox(id,!fromClick);
+  }
+  fromClick = false;
+};
+const go = id => { fromClick = true; if(location.hash==="#"+id) route(); else location.hash = id; };
+document.addEventListener("click",e=>{
+  const t = e.target.closest("[data-id]");
+  if(!t) return;
+  const s = t.closest(".slot");
+  if(s && !plain() && !calm.matches){
+    s.classList.add("out");
+    setTimeout(()=>go(t.dataset.id),480);
+  } else go(t.dataset.id);
+});
+document.addEventListener("click",e=>{
+  const t = e.target.closest("[data-rv]"); if(!t) return;
+  const r = t.closest(".resume"); r.dataset.view = t.dataset.rv;
+  r.querySelectorAll("[data-rv]").forEach(x=>x.setAttribute("aria-pressed",x===t));
+});
+document.querySelectorAll('nav a[href="#about"],nav a[href="#say-hi"],.cta a[href="#say-hi"]').forEach(a=>a.addEventListener("click",e=>{
+  if(location.hash===a.getAttribute("href")){e.preventDefault();route()}
+}));
+window.addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
